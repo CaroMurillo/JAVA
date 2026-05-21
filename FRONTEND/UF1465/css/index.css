@@ -1,0 +1,268 @@
+/*    TIPOGRAFÍAS */
+
+@import url(fonts.css);
+
+/* 
+   FONT AWESOME
+ */
+
+@import url(all.min.css);
+
+/* 
+   CAMBIOS GLOBALES
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+/* 
+   VARIABLES
+ */
+
+:root {
+    --color-tinta: rgba(28, 43, 143, 0.824);
+    --color-tinta-suave: rgb(219, 219, 219);
+
+    --color-fondo: rgb(239, 239, 239);
+    --color-fondo-suave: rgb(227, 227, 227);
+
+    --color-enlace: rgb(55, 131, 229);
+    --color-enlace-hover: blue;
+
+    --tipo-letra: "Roboto_Flex", sans-serif;
+    --tipo-letra-titulo: "Fira_Sans", sans-serif;
+
+    --margen: 1rem;
+    --margen-pequeno: 0.5rem;
+
+    --borde: 1px solid var(--color-tinta-suave);
+}
+
+/* 
+   ESTILOS GENERALES
+ */
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-tinta);
+
+    font-family: var(--tipo-letra);
+
+    margin: 0;
+}
+
+a {
+    color: var(--color-enlace);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--color-enlace-hover);
+        text-decoration: underline;
+    }
+}
+
+h1,
+h2,
+h3 {
+    width: 100%;
+
+    text-align: center;
+    font-family: var(--tipo-letra-titulo);
+}
+
+h1 {
+    text-transform: uppercase;
+}
+
+p {
+    margin: calc(2 * var(--margen)) 0;
+
+    line-height: calc(1rem + var(--margen-pequeno));
+}
+
+/* 
+   GRID
+ */
+
+.grid {
+    display: grid;
+
+    align-items: center;
+    gap: var(--margen);
+
+    grid-template-columns: 1fr 1fr;
+}
+
+/* 
+   TABLAS
+ */
+
+.tabla,
+#Especificaciones .tabla {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+
+    margin: var(--margen) 0;
+
+    border-collapse: collapse;
+
+    thead,
+    tfoot {
+        background-color: var(--color-tinta);
+        color: var(--color-fondo);
+    }
+
+    tr:nth-of-type(even) {
+        background-color: var(--color-fondo-suave);
+    }
+
+    td,
+    th {
+        border: var(--borde);
+
+        padding: var(--margen-pequeno);
+
+        text-align: start;
+    }
+}
+
+/* 
+   ESTRUCTURA PRINCIPAL
+ */
+
+body {
+
+    /* HEADER */
+
+    & > header {
+
+        border-bottom: 1px solid var(--color-fondo);
+
+        h1 {
+            margin: 0;
+        }
+    }
+
+    /* HEADER - NAV - FOOTER */
+
+    & > header,
+    & > nav,
+    & > footer {
+        background-color: var(--color-tinta);
+        color: var(--color-fondo);
+
+        padding: var(--margen);
+
+        text-align: center;
+
+        ul {
+            display: flex;
+
+            justify-content: center;
+            gap: var(--margen);
+
+            margin: 0;
+            padding: 0;
+
+            list-style: none;
+        }
+
+        li {
+            display: inline;
+        }
+    }
+
+    /* NAV */
+
+    & > nav {
+
+        position: sticky;
+        top: 0;
+
+        z-index: 1;
+
+        a {
+            display: inline-block;
+
+            color: var(--color-fondo);
+
+            padding: var(--margen-pequeno);
+
+            border-radius: var(--margen-pequeno);
+
+            text-decoration: none;
+
+            &:hover {
+                background-color: var(--color-fondo);
+                color: var(--color-tinta);
+
+                text-decoration: none;
+            }
+        }
+    }
+
+    /* MAIN */
+
+    & > main {
+        padding: var(--margen);
+    }
+}
+
+/* 
+   BOTÓN FLOTANTE
+ */
+
+.boton-flotante {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 1000;
+
+    padding: 15px 20px;
+
+    border-radius: 50px;
+
+    background-color: #25d366;
+    color: white;
+
+    text-decoration: none;
+    font-size: 16px;
+
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.boton-flotante:hover {
+    background-color: #128c7e;
+
+    transform: translateY(-3px);
+}
+
+/* 
+   REDES SOCIALES
+ */
+
+#redes-sociales {
+    display: flex;
+
+    gap: var(--margen);
+
+    padding: 0;
+
+    li {
+        display: inline;
+
+        a {
+            color: var(--color-fondo);
+        }
+    }
+}
